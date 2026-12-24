@@ -1,76 +1,48 @@
-# Ubrahim's Gallery of Magical Concepts
+# Ibrahim's Gallery of Magical Concepts
 
-A modern, colorful, and minimal React-based landing page showcasing creative design concepts.
+A React landing page linking to animated visual concepts.
 
-## Features
+| Route | Concept |
+|---|---|
+| `/concepts/tourist-destination` | Day and night backgrounds cycling through landmarks |
+| `/concepts/tourist-destination-two` | Buckingham Palace with a celestial disk |
+| `/concepts/celestial-sky-complication` | Watch-style sky simulation with time controls |
 
-- ⚡ **Vite** - Lightning fast build tool
-- ⚛️ **React 19** - Latest React with TypeScript
-- 🎨 **Tailwind CSS** - Utility-first CSS framework
-- 🎭 **HeroUI** - Modern React component library
-- 🎪 **Ant Design** - Enterprise-class UI design language
-- ✨ **Framer Motion** - Production-ready motion library
-- 🎯 **Lucide React** - Beautiful & consistent icon toolkit
+## Stack
+
+React 19, TypeScript, Vite, React Router, Tailwind CSS 3, Ant Design, GSAP and SunCalc.
 
 ## Getting Started
 
-### Prerequisites
+Requires Node.js 20.19+ or 22.12+.
 
-- Node.js (v18 or higher)
-- npm or yarn
+```bash
+npm install
+npm run dev
+```
 
-### Installation
+Open http://localhost:3000.
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-### Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
 
 ## Project Structure
 
 ```
+public/          Images, favicon and manifest
 src/
-├── components/
-│   └── LandingPage.tsx    # Main landing page component
-├── App.tsx                # Root component
-├── main.tsx              # Application entry point
-└── index.css             # Global styles and Tailwind imports
+├── components/  Header and explore menu
+├── concepts/    One folder per concept
+├── hooks/       Shared hooks
+├── pages/       Home and 404
+├── App.tsx      Routes
+└── main.tsx     Entry point
 ```
-
-## Design Features
-
-- **Gradient Text Effects** - Beautiful gradient text animations
-- **Floating Elements** - Animated background elements
-- **Glass Morphism** - Modern glassmorphism design elements
-- **Responsive Design** - Mobile-first responsive layout
-- **Smooth Animations** - Framer Motion powered animations
-- **Modern Typography** - Inter font family for clean readability
-
-## Technologies Used
-
-- React 19 with TypeScript
-- Vite for build tooling
-- Tailwind CSS for styling
-- HeroUI for component library
-- Ant Design for additional components
-- Framer Motion for animations
-- Lucide React for icons
 
 ## License
 
-This project is licensed under the ISC License.
-
+MIT. See [LICENSE](LICENSE).
