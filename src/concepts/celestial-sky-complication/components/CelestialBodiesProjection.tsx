@@ -43,7 +43,6 @@ const CelestialBodiesProjection: React.FC = () => {
   }
 
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval>
 
     // Initialize celestial bodies to current time positions
     const initializeBodies = () => {
@@ -192,7 +191,7 @@ const CelestialBodiesProjection: React.FC = () => {
       ) => {
         if (!ref.current) return
 
-        let progress = ((azimuth - 90 + 360) % 360) / 180
+        const progress = ((azimuth - 90 + 360) % 360) / 180
 
         if (progress < 0 || progress > 1) {
           // Outside path → reset
@@ -268,7 +267,7 @@ const CelestialBodiesProjection: React.FC = () => {
     updateBodies()
     
     // Update at 30 FPS for smooth movement
-    interval = setInterval(updateBodies, 1000 / 30)
+    const interval = setInterval(updateBodies, 1000 / 30)
 
     return () => clearInterval(interval)
   }, [isPaused, speed, currentTime, simulationTime, skyDiskRotation])

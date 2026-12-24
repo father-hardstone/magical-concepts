@@ -136,7 +136,8 @@ const SimulationControls: React.FC = () => {
             disabled={currentSpeed <= 1}
             className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 
               border-0 text-white text-xs sm:text-sm font-medium h-6 sm:h-8 w-12 sm:w-auto
-              shadow-lg hover:shadow-purple-500/25 transition-all duration-200"
+              shadow-lg hover:shadow-purple-500/25 transition-all duration-200
+              disabled:!text-white disabled:opacity-40"
             title="Decrease Speed"
           >
             <span className="hidden sm:inline">Decrease Speed</span>
@@ -155,7 +156,8 @@ const SimulationControls: React.FC = () => {
             disabled={currentSpeed >= 9}
             className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 
               border-0 text-white text-xs sm:text-sm font-medium h-6 sm:h-8 w-12 sm:w-auto
-              shadow-lg hover:shadow-purple-500/25 transition-all duration-200"
+              shadow-lg hover:shadow-purple-500/25 transition-all duration-200
+              disabled:!text-white disabled:opacity-40"
             title="Increase Speed"
           >
             <span className="hidden sm:inline">Increase Speed</span>

@@ -3,8 +3,6 @@ import { gsap } from 'gsap'
 import { useSimulation } from '../context/SimulationContext'
 import { getSpeedMultiplier } from '../utils/timeSimulation'
 
-// Fix NodeJS namespace error
-type Timeout = ReturnType<typeof setTimeout>
 
 const Stars: React.FC = () => {
   const starsRef = useRef<HTMLDivElement>(null)
@@ -15,7 +13,6 @@ const Stars: React.FC = () => {
   const { isPaused, speed, resetTrigger } = useSimulation()
 
   useEffect(() => {
-    let interval: Timeout
 
     // Initialize rotation based on current time
     const initializeRotation = () => {
@@ -122,7 +119,7 @@ const Stars: React.FC = () => {
     }
 
     // Start the rotation loop
-    interval = setInterval(updateStarsRotation, 100) // Update every 100ms
+    const interval = setInterval(updateStarsRotation, 100) // Update every 100ms
 
     return () => {
       if (interval) {

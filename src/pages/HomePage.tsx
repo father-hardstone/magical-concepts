@@ -1,144 +1,86 @@
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import Header from '../components/Header'
-import ExploreMenu from '../components/ExploreMenu'
-import '../App.css'
+import { Link } from 'react-router-dom'
+
+const projects = [
+  {
+    to: '/concepts/waypoint',
+    name: 'Waypoint',
+    kind: 'Travel website',
+    text: 'Eight landmarks, shown by day and by night, with a simple trip planner.',
+    image: '/images/carousel/7-japan/day.webp',
+    alt: 'The floating torii gate at Itsukushima, Japan',
+  },
+  {
+    to: '/concepts/rome',
+    name: 'Seven Hills',
+    kind: 'City destination website',
+    text: 'A visit to Rome: the sights, a three-day route and what to know before you go.',
+    image: '/images/rome/night.webp',
+    alt: 'The Colosseum lit at night',
+  },
+  {
+    to: '/concepts/celestial-sky-complication',
+    name: 'Celestial Sky',
+    kind: 'Interactive simulation',
+    text: 'A watch-inspired sky where the sun, moon and stars move in real or fast time.',
+    image: '/images/sky-complication/background.jpg',
+    alt: 'Close view of an astronomical watch dial',
+  },
+]
 
 function HomePage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [hoveredLetter, setHoveredLetter] = useState<number | null>(null)
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
-
-  const title = "Ibrahim's Gallery of Magical Concepts"
-  const words = title.split(' ')
-
-  const getLetterStyle = (index: number) => {
-    const isHovered = hoveredLetter === index
-    const distance = hoveredLetter !== null ? Math.abs(index - hoveredLetter) : 10
-    
-    return {
-      color: isHovered 
-        ? '#ec4899' // pink-500
-        : distance <= 2 
-          ? `hsl(${280 + distance * 20}, 70%, ${60 + distance * 10}%)` // purple gradient
-          : '#ffffff',
-      textShadow: isHovered
-        ? '0 0 20px #ec4899, 0 0 40px #ec4899, 0 0 60px #ec4899'
-        : distance <= 2
-          ? `0 0 ${10 + distance * 5}px hsl(${280 + distance * 20}, 70%, 60%)`
-          : 'none',
-      transform: isHovered ? 'scale(1.2) translateY(-5px)' : 'scale(1)',
-      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-      display: 'inline-block',
-      cursor: 'pointer'
-    }
-  }
-
-  const handleLetterHover = (index: number) => {
-    setHoveredLetter(index)
-  }
-
-  const handleLetterLeave = () => {
-    setHoveredLetter(null)
-  }
-
-  const navigate = useNavigate()
-
-  const handleMenuClick = (item: string) => {
-    if (item === 'tourist-destination') {
-      navigate('/concepts/tourist-destination')
-    } else if (item === 'tourist-destination-two') {
-      navigate('/concepts/tourist-destination-two')
-    } else if (item === 'celestial-sky-complication') {
-      navigate('/concepts/celestial-sky-complication')
-    }
-  }
-
   return (
-    <div className="w-screen min-h-screen bg-gradient-to-br from-purple-900 via-purple-800 to-indigo-900 relative overflow-hidden">
-      <Header />
-      
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
-        
-        {/* Random Glowy Elements */}
-        <div className="absolute top-1/6 right-1/3 w-32 h-32 bg-cyan-400/5 rounded-full blur-2xl animate-pulse delay-3000"></div>
-        <div className="absolute top-2/3 left-1/6 w-48 h-48 bg-pink-400/8 rounded-full blur-2xl animate-pulse delay-4000"></div>
-        <div className="absolute bottom-1/4 right-1/6 w-40 h-40 bg-purple-400/6 rounded-full blur-2xl animate-pulse delay-5000"></div>
-        <div className="absolute top-1/3 right-1/2 w-56 h-56 bg-blue-400/7 rounded-full blur-2xl animate-pulse delay-6000"></div>
-        <div className="absolute bottom-1/3 left-1/2 w-36 h-36 bg-indigo-400/5 rounded-full blur-2xl animate-pulse delay-7000"></div>
-        <div className="absolute top-1/2 left-1/5 w-44 h-44 bg-rose-400/6 rounded-full blur-2xl animate-pulse delay-8000"></div>
-      </div>
+    <div className="min-h-screen bg-[#0e1116] text-left text-[#ece8e1]">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <span className="font-serif text-2xl tracking-tight">Meridian</span>
+        <a href="#work" className="text-sm text-[#ece8e1]/70 hover:text-white">
+          Work
+        </a>
+      </header>
 
-      {/* Main Content */}
-      <main className="relative z-10 flex items-center justify-center min-h-screen px-4">
-        <div className="text-center max-w-6xl mx-auto">
-          {/* Main Title */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8 break-normal">
-            {words.map((word, wordIndex) => {
-              const wordStartIndex = title.split('').findIndex((_, i) => 
-                title.substring(i, i + word.length) === word
-              )
-              return (
-                <span key={wordIndex} className="inline-block">
-                  {word.split('').map((letter, letterIndex) => {
-                    const globalIndex = wordStartIndex + letterIndex
-                    return (
-                      <span
-                        key={globalIndex}
-                        style={getLetterStyle(globalIndex)}
-                        onMouseEnter={() => handleLetterHover(globalIndex)}
-                        onMouseLeave={handleLetterLeave}
-                        className="inline-block"
-                      >
-                        {letter}
-                      </span>
-                    )
-                  })}
-                  {wordIndex < words.length - 1 && <span className="inline-block w-4"></span>}
-                </span>
-              )
-            })}
+      <main className="mx-auto max-w-6xl px-6">
+        <section className="border-b border-white/10 pb-16 pt-14 sm:pt-24">
+          <h1 className="max-w-3xl font-serif text-5xl leading-[1.05] tracking-tight sm:text-7xl">
+            Design studies about <em className="text-[#e3a857]">places</em> and{' '}
+            <em className="text-[#8fb4d9]">time</em>.
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Where creativity meets technology. Exploring the infinite possibilities of digital art and innovation.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#ece8e1]/70">
+            A small collection of web concepts, built to be scrolled, clicked and played with.
           </p>
+        </section>
 
-          {/* Explore Menu */}
-          <div className="mb-12">
-            <ExploreMenu onItemClick={handleMenuClick} />
-          </div>
-
-          {/* Floating Elements */}
-          <div className="absolute top-20 left-20 w-4 h-4 bg-purple-400 rounded-full animate-bounce delay-300"></div>
-          <div className="absolute top-40 right-32 w-6 h-6 bg-pink-400 rounded-full animate-bounce delay-700"></div>
-          <div className="absolute bottom-32 left-16 w-3 h-3 bg-blue-400 rounded-full animate-bounce delay-1000"></div>
-          <div className="absolute bottom-20 right-20 w-5 h-5 bg-cyan-400 rounded-full animate-bounce delay-500"></div>
-        </div>
+        <section id="work" className="divide-y divide-white/10">
+          {projects.map((project, index) => (
+            <Link
+              key={project.to}
+              to={project.to}
+              className="group grid items-center gap-6 py-12 text-[#ece8e1] hover:text-[#ece8e1] md:grid-cols-12"
+            >
+              <div
+                className={`overflow-hidden rounded-xl bg-[#1a1f27] md:col-span-7 ${index % 2 ? 'md:order-2' : ''}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading={index ? 'lazy' : 'eager'}
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="md:col-span-5 md:px-6">
+                <p className="text-sm text-[#e3a857]">{project.kind}</p>
+                <h2 className="mt-2 font-serif text-4xl">{project.name}</h2>
+                <p className="mt-3 leading-relaxed text-[#ece8e1]/70">{project.text}</p>
+                <span className="mt-5 inline-block border-b border-white/40 pb-1 text-sm group-hover:border-[#e3a857]">
+                  Open concept →
+                </span>
+              </div>
+            </Link>
+          ))}
+        </section>
       </main>
 
-      {/* Mouse Follower Effect */}
-      <div 
-        className="fixed pointer-events-none z-50 w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full opacity-20 blur-sm"
-        style={{
-          left: mousePosition.x - 16,
-          top: mousePosition.y - 16,
-          transition: 'none'
-        }}
-      ></div>
+      <footer className="mx-auto max-w-6xl border-t border-white/10 px-6 py-10 text-sm text-[#ece8e1]/50">
+        Meridian. Concept work only.
+      </footer>
     </div>
   )
 }

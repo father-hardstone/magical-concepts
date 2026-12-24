@@ -16,6 +16,7 @@ interface SimulationContextType {
 
 const SimulationContext = createContext<SimulationContextType | undefined>(undefined)
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useSimulation = () => {
   const context = useContext(SimulationContext)
   if (!context) {
@@ -50,7 +51,7 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   }
 
   const increaseSpeed = () => {
-    if (speed.current < 10) {
+    if (speed.current < 9) {
       speed.current += 1
     }
   }

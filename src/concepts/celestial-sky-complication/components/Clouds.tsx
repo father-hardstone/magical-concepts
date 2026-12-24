@@ -5,8 +5,6 @@ import {
   getSpeedMultiplier
 } from '../utils/timeSimulation'
 
-// Fix NodeJS namespace error
-type Timeout = ReturnType<typeof setTimeout>
 
 const Clouds: React.FC = () => {
   const cloudsRef = useRef<HTMLDivElement>(null)
@@ -17,7 +15,6 @@ const Clouds: React.FC = () => {
   const { isPaused, speed, skyDiskRotation, resetTrigger } = useSimulation()
 
   useEffect(() => {
-    let interval: Timeout
 
     // Initialize rotation based on current time
     const initializeRotation = () => {
@@ -126,7 +123,7 @@ const Clouds: React.FC = () => {
     }
 
     // Start the rotation loop
-    interval = setInterval(updateCloudsRotation, 100) // Update every 100ms
+    const interval = setInterval(updateCloudsRotation, 100) // Update every 100ms
 
     return () => {
       if (interval) {

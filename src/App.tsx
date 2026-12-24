@@ -1,21 +1,29 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import HomePage from './pages/HomePage'
-import TouristDestination from './concepts/tourist-destination/TouristDestination'
-import TouristDestinationTwo from './concepts/tourist-destination-two/TouristDestinationTwo'
+import Waypoint from './concepts/waypoint/Waypoint'
+import Rome from './concepts/rome/Rome'
 import CelestialSkyComplication from './concepts/celestial-sky-complication/CelestialSkyComplication'
 import NotFound from './pages/NotFound'
 import usePageTitle from './hooks/usePageTitle'
-import './App.css'
 
 function AppContent() {
   usePageTitle()
-  
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/concepts/tourist-destination" element={<TouristDestination />} />
-      <Route path="/concepts/tourist-destination-two" element={<TouristDestinationTwo />} />
-      <Route path="/concepts/celestial-sky-complication" element={<CelestialSkyComplication key="celestial-sky-complication" />} />
+      <Route path="/concepts/waypoint" element={<Waypoint />} />
+      <Route path="/concepts/rome" element={<Rome />} />
+      <Route path="/concepts/celestial-sky-complication" element={<CelestialSkyComplication />} />
+      {/* old addresses */}
+      <Route path="/concepts/tourist-destination" element={<Navigate to="/concepts/waypoint" replace />} />
+      <Route path="/concepts/tourist-destination-two" element={<Navigate to="/concepts/rome" replace />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
