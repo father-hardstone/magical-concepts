@@ -115,13 +115,14 @@ function Rome() {
           The whole photo at full width. Only foreground ground is allowed to drop below
           the hero; on very wide screens the hero grows so the base is never cut.
         */}
-        <div className="absolute bottom-0 left-1/2 aspect-[2720/1463] w-full -translate-x-1/2 sm:bottom-[min(0px,calc(max(100vh,16px+49vw)-16px-53.8vw))]">
+        <div className="absolute bottom-0 left-1/2 aspect-[2720/1463] w-full -translate-x-1/2 isolate sm:bottom-[min(0px,calc(max(100vh,16px+49vw)-16px-53.8vw))]">
+          {/* plus-lighter adds the two layers, so the building stays solid mid-fade */}
           {['day', 'night'].map((time) => (
             <img
               key={time}
               src={`/images/rome/${time}.webp`}
               alt={time === 'day' ? 'The Colosseum' : ''}
-              className={`absolute inset-0 h-full w-full transition-opacity duration-[2000ms] ${
+              className={`absolute inset-0 h-full w-full mix-blend-plus-lighter transition-opacity duration-[2000ms] ${
                 (time === 'night') === isNight ? 'opacity-100' : 'opacity-0'
               }`}
             />
