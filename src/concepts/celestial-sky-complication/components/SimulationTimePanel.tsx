@@ -87,7 +87,7 @@ const SimulationTimePanel: React.FC = () => {
 
         {/* Time Zone Info */}
         <div className="text-xs text-gray-400">
-          <div>Location: New York City</div>
+          <div>Location: Lahore</div>
           <div>UTC Offset: {displayTime.getTimezoneOffset() / -60}h</div>
         </div>
       </div>

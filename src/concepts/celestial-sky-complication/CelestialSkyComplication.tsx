@@ -64,7 +64,7 @@ const CelestialSkyComplication: React.FC = () => {
   }
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900">
+    <div className="w-full min-h-screen text-center bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900">
       {/* Loading Spinner Overlay */}
       {isImageLoading && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">

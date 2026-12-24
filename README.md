@@ -1,11 +1,11 @@
-# Ibrahim's Gallery of Magical Concepts
+# Meridian
 
-A React landing page linking to animated visual concepts.
+Design studies about places and time, built as a React site.
 
 | Route | Concept |
 |---|---|
-| `/concepts/tourist-destination` | Day and night backgrounds cycling through landmarks |
-| `/concepts/tourist-destination-two` | Buckingham Palace with a celestial disk |
+| `/concepts/waypoint` | Travel website for eight landmarks, with a trip planner |
+| `/concepts/rome` | Destination website for Rome |
 | `/concepts/celestial-sky-complication` | Watch-style sky simulation with time controls |
 
 ## Stack
@@ -35,7 +35,7 @@ Open http://localhost:3000.
 ```
 public/          Images, favicon and manifest
 src/
-├── components/  Header and explore menu
+├── components/  Shared site header
 ├── concepts/    One folder per concept
 ├── hooks/       Shared hooks
 ├── pages/       Home and 404

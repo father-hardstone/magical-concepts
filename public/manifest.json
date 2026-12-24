@@ -1,11 +1,11 @@
 {
-  "name": "Magical Concepts",
-  "short_name": "Magical Concepts",
-  "description": "A collection of innovative design concepts and interactive experiences",
+  "name": "Meridian",
+  "short_name": "Meridian",
+  "description": "Design studies about places and time",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1e3a8a",
-  "theme_color": "#581c87",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
   "icons": [
     {
       "src": "/favicon.svg",
